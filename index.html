@@ -1,216 +1,649 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#09070e">
-<title>SARA PRIVÉ</title>
+<title>SARA PRIVÉ | Loja Exclusiva</title>
 <style>
-:root {
-  --bg:#09070e; --surface:#15111d; --surface2:#21182b;
-  --purple:#a56aff; --pink:#e5a2ff; --gold:#e7c78a;
-  --white:#fff; --muted:#b9adbf; --border:#382b45;
-}
+:root{--bg:#09070e;--surface:#15111d;--surface2:#21182b;--purple:#a56aff;--pink:#e5a2ff;--gold:#e7c78a;--muted:#b9adbf;--border:#382b45;--green:#70d6a0}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,sans-serif;padding-bottom:85px}
-header{padding:19px;background:#100c17;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5}
-.logo{font-size:21px;font-weight:900;letter-spacing:2px}.logo span{color:var(--pink)}
-.online{font-size:11px;color:#9ee6b0}
-.container{max-width:650px;margin:auto;padding:18px}
-.hero{padding:30px 22px;border:1px solid var(--border);border-radius:22px;background:linear-gradient(140deg,#241532,#120d19 70%);margin:12px 0 25px}
-.eyebrow{color:var(--gold);font-size:11px;letter-spacing:2px}
-h1{font-size:32px;line-height:1.15;margin:12px 0}
-p{color:var(--muted);line-height:1.6}
-.btn{border:0;border-radius:12px;padding:14px 18px;background:linear-gradient(100deg,var(--purple),var(--pink));color:#160d20;font-weight:800;font-size:14px;text-decoration:none;display:inline-block;text-align:center;cursor:pointer}
-.btn.secondary{background:var(--surface2);color:white;border:1px solid var(--border)}
-.btn.gold{background:var(--gold);color:#201529}
-.btn.full{width:100%;margin-top:10px}
-.section-title{font-size:21px;margin:28px 0 14px}
-.features{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
-.feature{background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:14px 9px;text-align:center;font-size:12px;color:var(--muted)}
-.feature strong{display:block;color:white;margin-bottom:6px}
-.packages{display:grid;gap:12px}
-.package{background:var(--surface);border:1px solid var(--border);border-radius:17px;padding:18px}
-.package h3{margin:0 0 8px;font-size:17px}
-.package p{font-size:13px;margin:0 0 12px}
-.price{font-size:25px;color:var(--gold);font-weight:900}
-.package .btn{width:100%;margin-top:13px}
-.vip{margin-top:24px;padding:20px;border-radius:18px;border:1px solid #72523a;background:linear-gradient(140deg,#291d27,#17101c)}
-.support{background:var(--surface);padding:20px;border:1px solid var(--border);border-radius:18px}
-footer{text-align:center;padding:25px 12px;color:var(--muted);font-size:11px}
-.bottom{position:fixed;bottom:0;left:0;right:0;z-index:8;background:#100c17;border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:12px 4px}
-.bottom a{color:var(--muted);text-decoration:none;font-size:11px;text-align:center}
-.bottom a span{display:block;font-size:18px;margin-bottom:4px}
-.modal{display:none;position:fixed;inset:0;background:#000d;z-index:20;align-items:center;justify-content:center;padding:15px}
-.modal.show{display:flex}
-.modal-content{width:100%;max-width:430px;max-height:90vh;overflow:auto;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:21px}
-.close{float:right;background:none;border:0;color:white;font-size:25px;cursor:pointer}
-.payment-price{font-size:30px;color:var(--gold);font-weight:900}
-.pix-key{background:#09070e;border:1px solid var(--border);border-radius:10px;padding:15px;font-size:17px;letter-spacing:1px;text-align:center;overflow-wrap:anywhere}
-.note{font-size:11px;color:var(--muted)}
-@media(max-width:380px){.features{grid-template-columns:1fr}.hero h1{font-size:28px}}
+body{margin:0;background:var(--bg);color:white;font-family:Arial,sans-serif;padding-bottom:85px}
+button,input{font:inherit}
+button{cursor:pointer}
+header{position:sticky;top:0;z-index:10;background:#100c17ed;border-bottom:1px solid var(--border);padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:900;font-size:21px;letter-spacing:2px}
+.logo span{color:var(--pink)}
+.tag{font-size:10px;color:var(--muted);margin-top:4px}
+.header-actions{display:flex;gap:8px}
+.small-btn{background:var(--surface2);border:1px solid var(--border);color:white;border-radius:11px;padding:10px}
+.count{background:var(--purple);border-radius:20px;padding:3px 7px;font-size:11px}
+main{max-width:680px;margin:auto;padding:18px 15px}
+.hero{padding:35px 20px;text-align:center;border:1px solid var(--border);border-radius:22px;background:radial-gradient(circle at top,#39234e,#15101e 70%)}
+.eyebrow{font-size:10px;letter-spacing:3px;color:var(--gold)}
+h1{font-size:32px;margin:15px 0}
+p{color:var(--muted);line-height:1.5}
+.primary,.secondary{width:100%;padding:14px;border-radius:11px;font-weight:bold}
+.primary{background:linear-gradient(100deg,#9956e8,#d18bff);border:0;color:white}
+.secondary{background:var(--surface2);border:1px solid var(--border);color:white}
+.section-title{font-size:21px;margin:27px 0 14px}
+.toolbar{display:flex;gap:8px;margin-bottom:14px}
+.field{width:100%;padding:13px;background:#0d0912;border:1px solid var(--border);border-radius:10px;color:white;outline:none}
+.toolbar select{background:var(--surface);color:white;border:1px solid var(--border);border-radius:10px;padding:10px}
+.products{display:grid;gap:13px}
+.product{background:var(--surface);border:1px solid var(--border);border-radius:17px;padding:17px}
+.product h3{margin:0 0 8px}
+.product p{font-size:13px;margin:0 0 12px}
+.product-top{display:flex;justify-content:space-between;gap:8px}
+.price{font-size:20px;color:var(--gold);font-weight:bold}
+.product-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.add,.buy{padding:12px 6px;border-radius:10px;font-size:11px;font-weight:bold}
+.add{background:var(--surface2);border:1px solid var(--purple);color:white}
+.buy{background:linear-gradient(100deg,#9956e8,#d18bff);border:0;color:white}
+.detail-btn{background:none;border:0;color:var(--pink);padding:12px 0 0;font-size:12px}
+.favorite{background:none;border:0;color:var(--pink);font-size:20px}
+.vip,.info-card{margin-top:18px;padding:19px;border:1px solid #694b83;border-radius:17px;background:linear-gradient(120deg,#291a37,#17101f)}
+.vip h3{margin:8px 0}
+.info-card{border-color:var(--border);background:var(--surface)}
+.pill{display:inline-block;padding:5px 9px;border-radius:20px;background:#342342;color:var(--pink);font-size:10px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:10;display:flex;justify-content:space-around;background:#120e19;border-top:1px solid var(--border);padding:12px 3px}
+nav button{background:none;border:0;color:var(--muted);font-size:11px}
+.overlay{display:none;position:fixed;inset:0;z-index:30;background:#000c;align-items:flex-end;justify-content:center}
+.overlay.show{display:flex}
+.modal{width:100%;max-width:620px;max-height:90vh;overflow:auto;background:var(--surface);border:1px solid var(--border);border-radius:22px 22px 0 0;padding:20px}
+.modal-head{display:flex;align-items:center;justify-content:space-between}
+.close{background:none;border:0;color:white;font-size:26px}
+.cart-item{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--border)}
+.remove{background:none;border:0;color:#ff9baf;font-size:12px;padding:8px 0}
+.total{display:flex;justify-content:space-between;font-size:19px;font-weight:bold;margin:18px 0}
+.pix-key{padding:15px;background:var(--surface2);border:1px dashed var(--purple);border-radius:12px;text-align:center;word-break:break-all;margin:12px 0}
+.notice{font-size:12px;color:var(--muted)}
+.empty{text-align:center;color:var(--muted);padding:25px}
+.coupon-row{display:flex;gap:8px;margin:12px 0}
+.coupon-row input{flex:1;min-width:0}
+.coupon-row button{padding:0 14px;border-radius:10px;background:var(--surface2);border:1px solid var(--purple);color:white}
+.discount{color:var(--green);font-size:13px}
+.detail-price{font-size:26px;color:var(--gold);font-weight:bold;margin:15px 0}
+.faq{border-bottom:1px solid var(--border);padding:13px 0}
+.faq summary{cursor:pointer;font-weight:bold}
+.faq p{font-size:13px}
+.age{position:fixed;inset:0;background:#09070e;z-index:50;display:flex;align-items:center;justify-content:center;padding:22px}
+.age-box{max-width:400px;text-align:center;background:var(--surface);padding:25px;border:1px solid var(--border);border-radius:20px}
+.checkline{display:flex;gap:10px;align-items:flex-start;margin:16px 0;font-size:12px;color:var(--muted);line-height:1.5}
+.checkline input{margin-top:3px;accent-color:var(--purple)}
+.policy-link{color:var(--pink);text-decoration:underline;cursor:pointer;background:none;border:0;padding:0;font:inherit}
+.policy-block{padding:13px 0;border-bottom:1px solid var(--border)}
+.policy-block h3{font-size:15px;margin:0 0 7px}
+.policy-block p{font-size:13px;margin:5px 0}
 </style>
 </head>
 <body>
 
 <header>
-  <div class="logo">SARA <span>PRIVÉ</span></div>
-  <div class="online">● LOJA ONLINE</div>
+<div>
+<div class="logo">SARA <span>PRIVÉ</span></div>
+<div class="tag">LOJA ONLINE • ACESSO 18+</div>
+</div>
+<div class="header-actions">
+<button class="small-btn" onclick="showFavorites()">♡</button>
+<button class="small-btn" onclick="openCart()">🛒 <span class="count" id="cartCount">0</span></button>
+</div>
 </header>
 
-<main class="container">
-  <section class="hero" id="inicio">
-    <div class="eyebrow">BEM-VINDA À SARA PRIVÉ</div>
-    <h1>Seu espaço.<br>Sua experiência.</h1>
-    <p>Escolha seu pacote, confira os detalhes e faça seu pedido com praticidade.</p>
-    <a class="btn" href="#pacotes">EXPLORAR PACOTES</a>
-  </section>
+<main>
 
-  <div class="features">
-    <div class="feature"><strong>🔒 Privacidade</strong>Compra discreta</div>
-    <div class="feature"><strong>💜 Exclusividade</strong>Pacotes especiais</div>
-    <div class="feature"><strong>💬 Suporte</strong>Atendimento</div>
-  </div>
+<section class="hero" id="inicio">
+<div class="eyebrow">BEM-VINDA À SARA PRIVÉ</div>
+<h1>Seu espaço.<br>Sua experiência.</h1>
+<p>Conheça nossos pacotes exclusivos e escolha a opção ideal para você.</p>
+<button class="primary" onclick="go('catalogo')">EXPLORAR PRODUTOS</button>
+<p class="notice">Ambiente exclusivo para maiores de 18 anos.</p>
+</section>
 
-  <section id="pacotes">
-    <h2 class="section-title">Nossos pacotes</h2>
-    <div class="packages">
-      <article class="package">
-        <h3>📸 Pacote de Fotos</h3>
-        <p>70 fotos</p>
-        <div class="price">R$ 17,90</div>
-        <button class="btn" onclick="buy('Pacote de Fotos',17.90)">COMPRAR AGORA</button>
-      </article>
+<h2 class="section-title" id="catalogo">Nossos produtos</h2>
 
-      <article class="package">
-        <h3>🎥 Pacote de Vídeos</h3>
-        <p>40 vídeos</p>
-        <div class="price">R$ 27,90</div>
-        <button class="btn" onclick="buy('Pacote de Vídeos',27.90)">COMPRAR AGORA</button>
-      </article>
+<div class="toolbar">
+<input class="field" id="search" placeholder="Buscar produto..." oninput="renderProducts()">
+<select id="sort" onchange="renderProducts()">
+<option value="default">Ordenar</option>
+<option value="low">Menor preço</option>
+<option value="high">Maior preço</option>
+</select>
+</div>
 
-      <article class="package">
-        <h3>💎 Combo Especial</h3>
-        <p>100 fotos + 60 vídeos</p>
-        <div class="price">R$ 39,90</div>
-        <button class="btn" onclick="buy('Combo Especial',39.90)">COMPRAR AGORA</button>
-      </article>
+<div class="products" id="products"></div>
 
-      <article class="package">
-        <h3>👑 Coleção Premium</h3>
-        <p>150 fotos + 90 vídeos</p>
-        <div class="price">R$ 49,90</div>
-        <button class="btn" onclick="buy('Coleção Premium',49.90)">COMPRAR AGORA</button>
-      </article>
+<section id="favoritesSection" style="display:none">
+<h2 class="section-title">♡ Meus favoritos</h2>
+<div class="products" id="favoriteProducts"></div>
+</section>
 
-      <article class="package">
-        <h3>✨ Acesso Mensal</h3>
-        <p>180 fotos + 120 vídeos</p>
-        <div class="price">R$ 54,90</div>
-        <button class="btn" onclick="buy('Acesso Mensal',54.90)">COMPRAR AGORA</button>
-      </article>
-    </div>
-  </section>
+<section class="vip" id="vip">
+<div class="eyebrow">ACESSO EXCLUSIVO</div>
+<h3>Grupo VIP</h3>
+<p>Assinatura mensal.</p>
+<div class="price">R$ 15,90</div>
+<div class="product-actions">
+<button class="add" onclick="addToCart(6)">+ ADICIONAR AO CARRINHO</button>
+<button class="buy" onclick="buyNow(6)">COMPRAR AGORA</button>
+</div>
+</section>
 
-  <section class="vip" id="vip">
-    <div class="eyebrow">ACESSO EXCLUSIVO</div>
-    <h2>💜 Grupo VIP</h2>
-    <p>Acesso mensal ao grupo VIP.</p>
-    <div class="price">R$ 15,90</div>
-    <button class="btn gold full" onclick="buy('Grupo VIP',15.90)">QUERO ACESSAR</button>
-  </section>
+<h2 class="section-title">Como comprar</h2>
+<section class="info-card">
+<p>1. Escolha seus produtos.</p>
+<p>2. Adicione ao carrinho ou compre diretamente.</p>
+<p>3. Confira o valor total e copie a chave Pix.</p>
+<p>4. Envie o comprovante pelo WhatsApp.</p>
+<p>5. A liberação acontece após a confirmação manual do pagamento.</p>
+</section>
 
-  <section id="ajuda">
-    <h2 class="section-title">Central de atendimento</h2>
-    <div class="support">
-      <h3>Precisa de ajuda?</h3>
-      <p>Fale com o suporte pelo WhatsApp para tirar dúvidas sobre pedidos e pagamentos.</p>
-      <a class="btn full" href="https://wa.me/5561920085464" target="_blank" rel="noopener noreferrer">💬 FALAR COM SUPORTE</a>
-    </div>
-  </section>
+<h2 class="section-title" id="perguntas">Perguntas frequentes</h2>
+<section class="info-card">
+<details class="faq">
+<summary>Como faço uma compra?</summary>
+<p>Escolha os produtos, finalize o pedido e siga as instruções de pagamento.</p>
+</details>
+<details class="faq">
+<summary>Posso comprar vários pacotes?</summary>
+<p>Sim. Adicione quantos pacotes desejar ao carrinho e pague o total em um único Pix.</p>
+</details>
+<details class="faq">
+<summary>Quando recebo meu pedido?</summary>
+<p>Após a confirmação manual do pagamento, o atendimento combinará a entrega pelo canal informado.</p>
+</details>
+<details class="faq">
+<summary>Como confirmar o pagamento?</summary>
+<p>Envie o comprovante pelo WhatsApp. A confirmação depende da conferência do recebimento no banco.</p>
+</details>
+</section>
+
+<h2 class="section-title" id="ajuda">Atendimento</h2>
+<section class="info-card">
+<p>Precisa de ajuda com sua compra? Entre em contato pelo WhatsApp.</p>
+<button class="secondary" onclick="support()">FALAR COM SUPORTE</button>
+</section>
+
+<h2 class="section-title" id="politicas">Privacidade, termos e reembolso</h2>
+<section class="info-card">
+
+<div class="policy-block">
+<h3>Privacidade dos dados</h3>
+<p>Para registrar e atender o pedido, solicitamos o nome informado pelo cliente e guardamos os produtos, quantidades, valor, número do pedido, status e data da compra no banco de dados da loja. Essas informações são usadas para atendimento, conferência do pagamento e entrega. Não informe senhas, dados bancários ou documentos desnecessários.</p>
+<p>O pedido é armazenado no Supabase e os dados necessários ao atendimento podem ser enviados ao WhatsApp quando você solicita o envio do pedido. Para solicitar acesso, correção ou exclusão de dados, entre em contato pelo WhatsApp de atendimento, observadas as obrigações legais de guarda.</p>
+</div>
+
+<div class="policy-block">
+<h3>Condições de compra</h3>
+<p>Confira os produtos, quantidades e valor total antes de pagar. O pedido fica pendente até a confirmação do recebimento do Pix na conta. Enviar comprovante não significa que o pagamento já foi confirmado. A liberação ocorre somente após a conferência.</p>
+<p>Todos os produtos e materiais devem ser legais, consensuais e disponibilizados com autorização dos respectivos titulares. É proibido comprar ou solicitar material envolvendo menores de 18 anos, conteúdo não consensual ou material sem autorização.</p>
+</div>
+
+<div class="policy-block">
+<h3>Entrega, cancelamento e reembolso</h3>
+<p>O prazo e a forma de entrega serão informados pelo atendimento após a confirmação do pagamento. Se houver problema com o pedido, divergência, falha na entrega ou solicitação de cancelamento, entre em contato pelo WhatsApp. Os pedidos serão analisados conforme a legislação brasileira aplicável, inclusive os direitos do consumidor; esta página não elimina direitos legais de cancelamento ou reembolso.</p>
+</div>
+
+<div class="policy-block">
+<h3>Atendimento</h3>
+<p>WhatsApp: (61) 92008-5464. Use esse canal para dúvidas, solicitações sobre seus dados, cancelamento e suporte.</p>
+</div>
+
+<p class="notice">Ao finalizar, você confirma que tem 18 anos ou mais e que leu estas condições.</p>
+</section>
+
 </main>
 
 <footer>
-  SARA PRIVÉ • Destinado exclusivamente a maiores de 18 anos.<br>
-  +18 • Compre somente se for maior de idade.
+SARA PRIVÉ © 2026<br>
+Loja exclusiva para maiores de 18 anos.
 </footer>
 
-<nav class="bottom">
-  <a href="#inicio"><span>⌂</span>Início</a>
-  <a href="#pacotes"><span>💎</span>Pacotes</a>
-  <a href="#vip"><span>👑</span>VIP</a>
-  <a href="#ajuda"><span>💬</span>Ajuda</a>
+<nav>
+<button onclick="go('inicio')">⌂ Início</button>
+<button onclick="go('catalogo')">▦ Produtos</button>
+<button onclick="openCart()">🛒 Carrinho</button>
+<button onclick="go('ajuda')">♡ Ajuda</button>
 </nav>
 
-<div class="modal" id="paymentModal">
-  <div class="modal-content">
-    <button class="close" onclick="closeModal()">×</button>
-    <div class="eyebrow">FINALIZAR PEDIDO</div>
-    <h2 id="productName">Seu pedido</h2>
-    <p>Valor do pedido:</p>
-    <div class="payment-price" id="productPrice">R$ 0,00</div>
-    <h3>Pagamento via Pix</h3>
-    <p>Copie a chave Pix abaixo e cole no aplicativo do seu banco. Informe o valor exibido acima.</p>
-    <div class="pix-key" id="pixKey">14365645650</div>
-    <button class="btn full" onclick="copyPix()">COPIAR CHAVE PIX</button>
-    <p class="note">Confira o valor e o nome do recebedor no aplicativo do banco antes de confirmar o pagamento. A liberação do pedido depende da confirmação do recebimento.</p>
-    <a class="btn secondary full" href="https://wa.me/5561920085464" target="_blank" rel="noopener noreferrer">💬 ENVIAR COMPROVANTE / FALAR COM SUPORTE</a>
-    <button class="btn secondary full" onclick="closeModal()">FECHAR</button>
-  </div>
+<div class="overlay" id="detailOverlay" onclick="outsideClose(event,'detailOverlay')">
+<div class="modal">
+<div class="modal-head">
+<h2 id="detailName">Produto</h2>
+<button class="close" onclick="closeModal('detailOverlay')">×</button>
+</div>
+<span class="pill">PRODUTO DIGITAL</span>
+<p id="detailDescription"></p>
+<div class="detail-price" id="detailPrice"></div>
+<p class="notice">Confira a descrição e as condições antes de realizar sua compra.</p>
+<div class="product-actions">
+<button class="add" id="detailAdd">+ ADICIONAR AO CARRINHO</button>
+<button class="buy" id="detailBuy">COMPRAR AGORA</button>
+</div>
+</div>
 </div>
 
-<div class="modal show" id="ageModal">
-  <div class="modal-content">
-    <div class="eyebrow">SARA PRIVÉ</div>
-    <h2>Você tem 18 anos ou mais?</h2>
-    <p>Esta loja é destinada exclusivamente a adultos.</p>
-    <button class="btn full" onclick="acceptAge()">SIM, TENHO 18 ANOS OU MAIS</button>
-    <button class="btn secondary full" onclick="leaveSite()">SAIR</button>
-  </div>
+<div class="overlay" id="cartOverlay" onclick="outsideClose(event,'cartOverlay')">
+<div class="modal">
+<div class="modal-head">
+<h2>🛒 Meu carrinho</h2>
+<button class="close" onclick="closeModal('cartOverlay')">×</button>
 </div>
+<div id="cartItems"></div>
+<div class="total">
+<span>Subtotal</span>
+<span id="subtotal">R$ 0,00</span>
+</div>
+<div class="coupon-row">
+<input class="field" id="coupon" placeholder="Cupom de desconto">
+<button onclick="applyCoupon()">APLICAR</button>
+</div>
+<p class="notice" id="couponMessage">Cupom de demonstração: BEMVINDA10 (10% de desconto).</p>
+<div class="total">
+<span>Desconto</span>
+<span id="discount">R$ 0,00</span>
+</div>
+<div class="total">
+<span>Total</span>
+<span id="cartTotal">R$ 0,00</span>
+</div>
+<button class="primary" onclick="checkout()">FINALIZAR COMPRA</button>
+</div>
+</div>
+
+<div class="overlay" id="paymentOverlay" onclick="outsideClose(event,'paymentOverlay')">
+<div class="modal">
+<div class="modal-head">
+<h2>Finalizar pedido</h2>
+<button class="close" onclick="closeModal('paymentOverlay')">×</button>
+</div>
+<div id="paymentSummary"></div>
+<div class="total">
+<span>Total a pagar</span>
+<span id="paymentTotal"></span>
+</div>
+<p><b>Pagamento via Pix</b></p>
+<div class="pix-key">14365645650</div>
+<button class="secondary" onclick="copyPix()">COPIAR CHAVE PIX</button>
+<p class="notice">Faça o Pix pelo aplicativo do seu banco. Depois envie o comprovante. A confirmação é manual.</p>
+<label for="customerName">Seu nome</label>
+<input class="field" id="customerName" placeholder="Digite seu nome" autocomplete="name">
+
+<label class="checkline">
+<input type="checkbox" id="termsAccepted">
+<span>Confirmo que tenho 18 anos ou mais, li a
+<button type="button" class="policy-link" onclick="closeModal('paymentOverlay');go('politicas')">Política de Privacidade e os Termos de Compra</button>
+e concordo com o uso dos dados necessários para processar meu pedido.</span>
+</label>
+
+<button class="primary" id="sendOrderButton" onclick="sendOrder()">ENVIAR PEDIDO PELO WHATSAPP</button>
+</div>
+</div>
+
+<div class="age" id="ageGate">
+<div class="age-box">
+<div class="eyebrow">SARA PRIVÉ</div>
+<h2>Você tem 18 anos ou mais?</h2>
+<p>Este site é destinado exclusivamente a adultos.</p>
+<button class="primary" onclick="acceptAge()">SIM, TENHO 18 ANOS OU MAIS</button>
+<button class="secondary" style="margin-top:10px" onclick="leaveSite()">NÃO</button>
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
-const PIX_KEY = "14365645650";
+// CONEXAO COM SUPABASE
+// URL raiz do projeto, sem /rest/v1/
 
-function money(value){
-  return value.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const SUPABASE_URL="https://qjfentcagrgbsmriqrte.supabase.co";
+const SUPABASE_KEY="sb_publishable_z5H8o9ccMQ84CkNjN9M1RA_aqilLAFt";
+
+const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+const PIX_KEY="14365645650";
+const WHATSAPP="5561920085464";
+
+const products=[
+{id:1,name:"Pacote de Fotos",desc:"Pacote digital com 70 fotos.",price:17.90,details:"Pacote com 70 fotos digitais. Consulte as condições de entrega antes da compra."},
+{id:2,name:"Pacote de Vídeos",desc:"Pacote digital com 40 vídeos.",price:27.90,details:"Pacote com 40 vídeos digitais. Consulte as condições de entrega antes da compra."},
+{id:3,name:"Combo Especial",desc:"100 fotos + 60 vídeos.",price:39.90,details:"Combo com 100 fotos e 60 vídeos digitais."},
+{id:4,name:"Coleção Premium",desc:"150 fotos + 90 vídeos.",price:49.90,details:"Coleção com 150 fotos e 90 vídeos digitais."},
+{id:5,name:"Acesso Mensal",desc:"180 fotos + 120 vídeos.",price:54.90,details:"Acesso mensal com 180 fotos e 120 vídeos digitais. Consulte as condições de validade."},
+{id:6,name:"Grupo VIP",desc:"Assinatura mensal.",price:15.90,details:"Assinatura mensal do Grupo VIP. Consulte as regras e condições de acesso."}
+];
+
+let cart=[];
+let favorites=[];
+let couponApplied=false;
+
+try{
+cart=JSON.parse(localStorage.getItem("saraCart"))||[];
+}catch(e){cart=[]}
+
+try{
+favorites=JSON.parse(localStorage.getItem("saraFavorites"))||[];
+}catch(e){favorites=[]}
+
+function money(v){
+return Number(v).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 }
 
-function buy(name,price){
-  document.getElementById("productName").textContent=name;
-  document.getElementById("productPrice").textContent=money(price);
-  document.getElementById("pixKey").textContent=PIX_KEY;
-  document.getElementById("paymentModal").classList.add("show");
+function go(id){
+document.getElementById(id).scrollIntoView({behavior:"smooth"});
 }
 
-function closeModal(){
-  document.getElementById("paymentModal").classList.remove("show");
+function saveCart(){
+localStorage.setItem("saraCart",JSON.stringify(cart));
+renderCart();
+}
+
+function renderProducts(){
+let list=products.filter(p=>p.id!==6);
+let q=document.getElementById("search").value.toLowerCase();
+let sort=document.getElementById("sort").value;
+
+list=list.filter(p=>(p.name+" "+p.desc).toLowerCase().includes(q));
+
+if(sort==="low")list.sort((a,b)=>a.price-b.price);
+if(sort==="high")list.sort((a,b)=>b.price-a.price);
+
+document.getElementById("products").innerHTML=list.length?
+list.map(p=>`
+<article class="product">
+<div class="product-top">
+<div>
+<span class="pill">PRODUTO DIGITAL</span>
+<h3>${p.name}</h3>
+</div>
+<button class="favorite" onclick="toggleFavorite(${p.id})">${favorites.includes(p.id)?"♥":"♡"}</button>
+</div>
+<p>${p.desc}</p>
+<div class="price">${money(p.price)}</div>
+<button class="detail-btn" onclick="showDetail(${p.id})">VER DETALHES →</button>
+<div class="product-actions">
+<button class="add" onclick="addToCart(${p.id})">+ ADICIONAR AO CARRINHO</button>
+<button class="buy" onclick="buyNow(${p.id})">COMPRAR AGORA</button>
+</div>
+</article>
+`).join(""):'<div class="empty">Nenhum produto encontrado.</div>';
+}
+
+function toggleFavorite(id){
+favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];
+localStorage.setItem("saraFavorites",JSON.stringify(favorites));
+renderProducts();
+}
+
+function showFavorites(){
+let s=document.getElementById("favoritesSection");
+s.style.display="block";
+let l=products.filter(p=>favorites.includes(p.id));
+
+document.getElementById("favoriteProducts").innerHTML=l.length?
+l.map(p=>`
+<article class="product">
+<h3>${p.name}</h3>
+<p>${p.desc}</p>
+<div class="price">${money(p.price)}</div>
+<div class="product-actions">
+<button class="add" onclick="addToCart(${p.id})">ADICIONAR</button>
+<button class="buy" onclick="buyNow(${p.id})">COMPRAR</button>
+</div>
+</article>
+`).join(""):'<div class="empty">Você ainda não salvou favoritos.</div>';
+
+s.scrollIntoView({behavior:"smooth"});
+}
+
+function showDetail(id){
+let p=products.find(x=>x.id===id);
+
+document.getElementById("detailName").textContent=p.name;
+document.getElementById("detailDescription").textContent=p.details;
+document.getElementById("detailPrice").textContent=money(p.price);
+
+document.getElementById("detailAdd").onclick=()=>{
+addToCart(id);
+closeModal("detailOverlay");
+};
+
+document.getElementById("detailBuy").onclick=()=>{
+closeModal("detailOverlay");
+buyNow(id);
+};
+
+document.getElementById("detailOverlay").classList.add("show");
+}
+
+function addToCart(id){
+let p=products.find(x=>x.id===id);
+let item=cart.find(x=>x.id===id);
+
+if(item)item.qty++;
+else cart.push({id:p.id,name:p.name,price:p.price,qty:1});
+
+saveCart();
+alert(p.name+" adicionado ao carrinho!");
+}
+
+function buyNow(id){
+let p=products.find(x=>x.id===id);
+cart=[{id:p.id,name:p.name,price:p.price,qty:1}];
+couponApplied=false;
+saveCart();
+showPayment();
+}
+
+function renderCart(){
+document.getElementById("cartCount").textContent=cart.reduce((s,i)=>s+i.qty,0);
+
+document.getElementById("cartItems").innerHTML=cart.length?
+cart.map(i=>`
+<div class="cart-item">
+<div>
+<b>${i.name}</b>
+<p>${money(i.price)} × ${i.qty}</p>
+<button class="remove" onclick="removeItem(${i.id})">REMOVER</button>
+</div>
+<b>${money(i.price*i.qty)}</b>
+</div>
+`).join(""):'<div class="empty">Seu carrinho está vazio.</div>';
+
+updateTotals();
+}
+
+function removeItem(id){
+cart=cart.filter(i=>i.id!==id);
+saveCart();
+}
+
+function subtotal(){
+return cart.reduce((s,i)=>s+i.price*i.qty,0);
+}
+
+function discountValue(){
+return couponApplied?subtotal()*.10:0;
+}
+
+function total(){
+return Math.max(0,subtotal()-discountValue());
+}
+
+function updateTotals(){
+document.getElementById("subtotal").textContent=money(subtotal());
+document.getElementById("discount").textContent=money(discountValue());
+document.getElementById("cartTotal").textContent=money(total());
+}
+
+function applyCoupon(){
+let c=document.getElementById("coupon").value.trim().toUpperCase();
+let m=document.getElementById("couponMessage");
+
+if(c==="BEMVINDA10"){
+couponApplied=true;
+m.textContent="Cupom aplicado: 10% de desconto.";
+m.className="discount";
+}else{
+couponApplied=false;
+m.textContent="Cupom inválido.";
+m.className="notice";
+}
+
+updateTotals();
+}
+
+function openCart(){
+renderCart();
+document.getElementById("cartOverlay").classList.add("show");
+}
+
+function checkout(){
+if(!cart.length){
+alert("Seu carrinho está vazio!");
+return;
+}
+closeModal("cartOverlay");
+showPayment();
+}
+
+function showPayment(){
+if(!cart.length)return;
+
+document.getElementById("paymentSummary").innerHTML=
+cart.map(i=>`<p>${i.name} × ${i.qty} — <b>${money(i.price*i.qty)}</b></p>`).join("")+
+(couponApplied?`<p class="discount">Desconto aplicado: ${money(discountValue())}</p>`:"");
+
+document.getElementById("paymentTotal").textContent=money(total());
+document.getElementById("paymentOverlay").classList.add("show");
+}
+
+function closeModal(id){
+document.getElementById(id).classList.remove("show");
+}
+
+function outsideClose(e,id){
+if(e.target.id===id)closeModal(id);
 }
 
 async function copyPix(){
-  try{
-    await navigator.clipboard.writeText(PIX_KEY);
-    alert("Chave Pix copiada com sucesso!");
-  }catch(error){
-    const area=document.createElement("textarea");
-    area.value=PIX_KEY;
-    document.body.appendChild(area);
-    area.select();
-    document.execCommand("copy");
-    area.remove();
-    alert("Chave Pix copiada!");
-  }
+try{
+await navigator.clipboard.writeText(PIX_KEY);
+alert("Chave Pix copiada!");
+}catch(e){
+let t=document.createElement("textarea");
+t.value=PIX_KEY;
+document.body.appendChild(t);
+t.select();
+document.execCommand("copy");
+t.remove();
+alert("Chave Pix copiada!");
+}
+}
+
+async function sendOrder(){
+
+if(!cart.length)return;
+
+let name=document.getElementById("customerName").value.trim();
+
+if(!name){
+alert("Digite seu nome.");
+return;
+}
+
+if(!document.getElementById("termsAccepted").checked){
+alert("Confirme que tem 18 anos ou mais e que leu os termos para continuar.");
+return;
+}
+
+let b=document.getElementById("sendOrderButton");
+b.disabled=true;
+b.textContent="REGISTRANDO PEDIDO...";
+
+let code="SP-"+Date.now().toString().slice(-8);
+
+let items=cart.map(i=>({
+id:i.id,
+name:i.name,
+price:i.price,
+quantity:i.qty
+}));
+
+let amount=Number(total().toFixed(2));
+
+try{
+
+let {error}=await supabaseClient
+.from("orders")
+.insert([{
+order_code:code,
+customer_name:name,
+items:items,
+total:amount,
+status:"PENDENTE"
+}]);
+
+if(error)throw error;
+
+let lines=cart.map(i=>
+`${i.name} x${i.qty} - ${money(i.price*i.qty)}`
+).join("\n");
+
+let msg=`Olá! Fiz um pedido na SARA PRIVÉ.
+Número do pedido: ${code}
+Nome: ${name}
+
+${lines}
+
+Valor total: ${money(amount)}
+Chave Pix: ${PIX_KEY}
+Status: PENDENTE - aguardando conferência manual do Pix.
+Cupom aplicado: ${couponApplied?"BEMVINDA10":"Não"}`;
+
+cart=[];
+couponApplied=false;
+saveCart();
+closeModal("paymentOverlay");
+
+window.location.href=
+"https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(msg);
+
+}catch(err){
+
+console.error(err);
+
+alert("Não foi possível registrar o pedido. Confirme se criou a tabela orders e a política no Supabase. Erro: "+(err.message||"desconhecido"));
+
+}finally{
+
+b.disabled=false;
+b.textContent="ENVIAR PEDIDO PELO WHATSAPP";
+
+}
+}
+
+function support(){
+window.open("https://wa.me/"+WHATSAPP,"_blank");
 }
 
 function acceptAge(){
-  document.getElementById("ageModal").classList.remove("show");
+localStorage.setItem("saraAge","yes");
+document.getElementById("ageGate").style.display="none";
 }
 
 function leaveSite(){
-  window.location.href="https://www.google.com";
+document.body.innerHTML="<main><h2>Acesso não permitido.</h2></main>";
 }
+
+if(localStorage.getItem("saraAge")==="yes"){
+document.getElementById("ageGate").style.display="none";
+}
+
+renderProducts();
+renderCart();
+
 </script>
 </body>
 </html>
