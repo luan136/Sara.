@@ -1,649 +1,797 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#09070e">
-<title>SARA PRIVÉ | Loja Exclusiva</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17131e">
+<title>SARA PRIVÉ | Exclusividade</title>
+<meta name="description" content="SARA PRIVÉ — coleções exclusivas para maiores de 18 anos.">
+
 <style>
-:root{--bg:#09070e;--surface:#15111d;--surface2:#21182b;--purple:#a56aff;--pink:#e5a2ff;--gold:#e7c78a;--muted:#b9adbf;--border:#382b45;--green:#70d6a0}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:white;font-family:Arial,sans-serif;padding-bottom:85px}
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+:root{
+  --bg:#17131e;
+  --surface:#211b2a;
+  --surface2:#2b2335;
+  --line:#403448;
+  --pink:#ed91b9;
+  --purple:#b69ae8;
+  --gold:#e8c995;
+  --white:#fff9ff;
+  --muted:#c0b5c8;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--bg);
+  color:var(--white);
+  font-family:"DM Sans",sans-serif;
+  min-height:100vh;
+}
 button,input{font:inherit}
 button{cursor:pointer}
-header{position:sticky;top:0;z-index:10;background:#100c17ed;border-bottom:1px solid var(--border);padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
-.logo{font-weight:900;font-size:21px;letter-spacing:2px}
-.logo span{color:var(--pink)}
-.tag{font-size:10px;color:var(--muted);margin-top:4px}
-.header-actions{display:flex;gap:8px}
-.small-btn{background:var(--surface2);border:1px solid var(--border);color:white;border-radius:11px;padding:10px}
-.count{background:var(--purple);border-radius:20px;padding:3px 7px;font-size:11px}
-main{max-width:680px;margin:auto;padding:18px 15px}
-.hero{padding:35px 20px;text-align:center;border:1px solid var(--border);border-radius:22px;background:radial-gradient(circle at top,#39234e,#15101e 70%)}
-.eyebrow{font-size:10px;letter-spacing:3px;color:var(--gold)}
-h1{font-size:32px;margin:15px 0}
-p{color:var(--muted);line-height:1.5}
-.primary,.secondary{width:100%;padding:14px;border-radius:11px;font-weight:bold}
-.primary{background:linear-gradient(100deg,#9956e8,#d18bff);border:0;color:white}
-.secondary{background:var(--surface2);border:1px solid var(--border);color:white}
-.section-title{font-size:21px;margin:27px 0 14px}
-.toolbar{display:flex;gap:8px;margin-bottom:14px}
-.field{width:100%;padding:13px;background:#0d0912;border:1px solid var(--border);border-radius:10px;color:white;outline:none}
-.toolbar select{background:var(--surface);color:white;border:1px solid var(--border);border-radius:10px;padding:10px}
-.products{display:grid;gap:13px}
-.product{background:var(--surface);border:1px solid var(--border);border-radius:17px;padding:17px}
-.product h3{margin:0 0 8px}
-.product p{font-size:13px;margin:0 0 12px}
-.product-top{display:flex;justify-content:space-between;gap:8px}
-.price{font-size:20px;color:var(--gold);font-weight:bold}
-.product-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
-.add,.buy{padding:12px 6px;border-radius:10px;font-size:11px;font-weight:bold}
-.add{background:var(--surface2);border:1px solid var(--purple);color:white}
-.buy{background:linear-gradient(100deg,#9956e8,#d18bff);border:0;color:white}
-.detail-btn{background:none;border:0;color:var(--pink);padding:12px 0 0;font-size:12px}
-.favorite{background:none;border:0;color:var(--pink);font-size:20px}
-.vip,.info-card{margin-top:18px;padding:19px;border:1px solid #694b83;border-radius:17px;background:linear-gradient(120deg,#291a37,#17101f)}
-.vip h3{margin:8px 0}
-.info-card{border-color:var(--border);background:var(--surface)}
-.pill{display:inline-block;padding:5px 9px;border-radius:20px;background:#342342;color:var(--pink);font-size:10px}
-footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
-nav{position:fixed;bottom:0;left:0;right:0;z-index:10;display:flex;justify-content:space-around;background:#120e19;border-top:1px solid var(--border);padding:12px 3px}
-nav button{background:none;border:0;color:var(--muted);font-size:11px}
-.overlay{display:none;position:fixed;inset:0;z-index:30;background:#000c;align-items:flex-end;justify-content:center}
-.overlay.show{display:flex}
-.modal{width:100%;max-width:620px;max-height:90vh;overflow:auto;background:var(--surface);border:1px solid var(--border);border-radius:22px 22px 0 0;padding:20px}
-.modal-head{display:flex;align-items:center;justify-content:space-between}
-.close{background:none;border:0;color:white;font-size:26px}
-.cart-item{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--border)}
-.remove{background:none;border:0;color:#ff9baf;font-size:12px;padding:8px 0}
-.total{display:flex;justify-content:space-between;font-size:19px;font-weight:bold;margin:18px 0}
-.pix-key{padding:15px;background:var(--surface2);border:1px dashed var(--purple);border-radius:12px;text-align:center;word-break:break-all;margin:12px 0}
-.notice{font-size:12px;color:var(--muted)}
-.empty{text-align:center;color:var(--muted);padding:25px}
-.coupon-row{display:flex;gap:8px;margin:12px 0}
-.coupon-row input{flex:1;min-width:0}
-.coupon-row button{padding:0 14px;border-radius:10px;background:var(--surface2);border:1px solid var(--purple);color:white}
-.discount{color:var(--green);font-size:13px}
-.detail-price{font-size:26px;color:var(--gold);font-weight:bold;margin:15px 0}
-.faq{border-bottom:1px solid var(--border);padding:13px 0}
-.faq summary{cursor:pointer;font-weight:bold}
-.faq p{font-size:13px}
-.age{position:fixed;inset:0;background:#09070e;z-index:50;display:flex;align-items:center;justify-content:center;padding:22px}
-.age-box{max-width:400px;text-align:center;background:var(--surface);padding:25px;border:1px solid var(--border);border-radius:20px}
-.checkline{display:flex;gap:10px;align-items:flex-start;margin:16px 0;font-size:12px;color:var(--muted);line-height:1.5}
-.checkline input{margin-top:3px;accent-color:var(--purple)}
-.policy-link{color:var(--pink);text-decoration:underline;cursor:pointer;background:none;border:0;padding:0;font:inherit}
-.policy-block{padding:13px 0;border-bottom:1px solid var(--border)}
-.policy-block h3{font-size:15px;margin:0 0 7px}
-.policy-block p{font-size:13px;margin:5px 0}
+a{color:inherit;text-decoration:none}
+.hidden{display:none!important}
+
+.app{
+  max-width:650px;
+  margin:auto;
+  min-height:100vh;
+  padding-bottom:95px;
+  background:var(--bg);
+}
+header{
+  height:76px;
+  padding:0 19px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:#1b1622;
+  border-bottom:1px solid var(--line);
+  position:sticky;
+  top:0;
+  z-index:20;
+}
+.brand{
+  font-family:"Playfair Display",serif;
+  font-size:25px;
+  letter-spacing:2px;
+  color:var(--pink);
+  font-weight:600;
+}
+.brand small{
+  display:block;
+  font:8px "DM Sans",sans-serif;
+  letter-spacing:3px;
+  color:var(--gold);
+  margin-top:3px;
+}
+.header-cart{
+  border:1px solid #65516d;
+  background:var(--surface2);
+  color:white;
+  border-radius:30px;
+  padding:10px 14px;
+  font-size:11px;
+}
+.header-cart b{color:var(--pink);margin-left:5px}
+
+.page{display:none;padding:20px 17px}
+.page.active{display:block}
+.label{
+  color:var(--pink);
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:2px;
+  margin-bottom:10px;
+}
+.serif{font-family:"Playfair Display",serif}
+
+.hero{
+  min-height:350px;
+  padding:30px 22px;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  border-radius:12px;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 90% 10%,rgba(237,145,185,.27),transparent 45%),
+    radial-gradient(ellipse at 5% 85%,rgba(182,154,232,.24),transparent 45%),
+    linear-gradient(140deg,#39283f,#241b30 60%,#201a28);
+  border:1px solid #59415f;
+}
+.hero h1{
+  font-family:"Playfair Display",serif;
+  font-size:clamp(38px,9vw,52px);
+  line-height:1.08;
+  color:#fff3fa;
+  max-width:390px;
+}
+.hero h1 span{color:var(--pink)}
+.hero p{
+  color:#e3d7e5;
+  font-size:12px;
+  line-height:1.9;
+  margin:14px 0 20px;
+  max-width:360px;
+}
+.primary{
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  border:0;
+  background:linear-gradient(110deg,#ed91b9,#d5a7ed);
+  color:#24152a;
+  padding:14px 17px;
+  border-radius:6px;
+  font-weight:800;
+  font-size:10px;
+  letter-spacing:.7px;
+}
+.secondary{
+  background:transparent;
+  color:var(--pink);
+  border:1px solid #a36d91;
+  padding:13px 15px;
+  border-radius:6px;
+  font-size:10px;
+  font-weight:700;
+}
+.section-title{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin:27px 0 15px;
+}
+.section-title h2{
+  font-family:"Playfair Display",serif;
+  font-size:25px;
+}
+.section-title button{
+  background:none;border:0;color:var(--pink);font-size:10px;
+}
+.info-strip{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+  margin:15px 0 23px;
+}
+.info{
+  background:var(--surface);
+  border:1px solid var(--line);
+  padding:13px 7px;
+  text-align:center;
+  border-radius:7px;
+}
+.info strong{
+  display:block;
+  color:var(--pink);
+  font-size:17px;
+  margin-bottom:3px;
+}
+.info span{font-size:9px;color:var(--muted)}
+
+.product-list{display:grid;gap:13px}
+.product{
+  border:1px solid var(--line);
+  background:linear-gradient(140deg,#292131,#211b2a);
+  padding:17px;
+  border-radius:9px;
+  transition:.2s;
+}
+.product:active{transform:scale(.99)}
+.product-top{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  align-items:flex-start;
+}
+.product-tag{
+  color:var(--purple);
+  font-size:8px;
+  font-weight:800;
+  letter-spacing:1.5px;
+  margin-bottom:8px;
+}
+.product h3{
+  font-family:"Playfair Display",serif;
+  font-size:24px;
+  line-height:1.25;
+  color:#fff2fa;
+}
+.product-desc{
+  font-size:11px;
+  line-height:1.8;
+  color:#c7b9cc;
+  margin:10px 0;
+}
+.product-quantity{
+  color:var(--gold);
+  font-size:10px;
+  margin-bottom:12px;
+}
+.price{
+  font-size:24px;
+  font-weight:800;
+  color:var(--pink);
+}
+.price small{font-size:9px;color:var(--muted);font-weight:400}
+.product-buttons{display:flex;gap:8px;margin-top:15px}
+.product-buttons button{flex:1}
+.featured-label{
+  color:var(--gold);
+  font-size:8px;
+  border:1px solid #806b4e;
+  padding:6px 8px;
+  border-radius:4px;
+  white-space:nowrap;
+}
+.vip-card{
+  background:linear-gradient(140deg,#3a2941,#251d30);
+  border:1px solid #765477;
+  border-radius:10px;
+  padding:23px;
+}
+.vip-card h2{
+  font-family:"Playfair Display",serif;
+  font-size:32px;
+  color:var(--pink);
+}
+.vip-card p{
+  font-size:12px;
+  line-height:1.8;
+  color:#e0d3e4;
+  margin:12px 0 20px;
+}
+.feature-list{list-style:none;margin:18px 0}
+.feature-list li{
+  font-size:11px;
+  color:#e9dfea;
+  padding:10px 0;
+  border-bottom:1px solid var(--line);
+}
+.feature-list li:before{content:"✓";color:var(--pink);margin-right:10px}
+
+.platform-card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:16px;
+  margin-top:12px;
+}
+.platform-card h3{
+  font-family:"Playfair Display",serif;
+  font-size:21px;
+  color:var(--pink);
+}
+.platform-card p{
+  font-size:10px;
+  line-height:1.7;
+  color:var(--muted);
+  margin:7px 0 13px;
+}
+.platform-link{
+  display:inline-block;
+  color:var(--gold);
+  font-size:10px;
+  font-weight:800;
+  border-bottom:1px solid var(--gold);
+  padding-bottom:3px;
+}
+.profile-card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  padding:20px;
+  border-radius:8px;
+}
+.profile-card h2{
+  font-family:"Playfair Display",serif;
+  font-size:25px;
+  color:var(--pink);
+}
+.profile-card p{
+  font-size:11px;
+  line-height:1.8;
+  color:var(--muted);
+  margin-top:9px;
+}
+.profile-item{
+  padding:17px 4px;
+  border-bottom:1px solid var(--line);
+  font-size:11px;
+  color:#e4d8e8;
+  display:block;
+}
+.profile-item span{float:right;color:var(--pink)}
+.bottom-nav{
+  position:fixed;
+  bottom:0;
+  left:50%;
+  transform:translateX(-50%);
+  width:100%;
+  max-width:650px;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  padding:10px 5px calc(10px + env(safe-area-inset-bottom));
+  background:rgba(29,23,36,.98);
+  border-top:1px solid var(--line);
+  z-index:30;
+}
+.nav-item{
+  background:none;
+  border:0;
+  color:#a89bab;
+  font-size:9px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:5px;
+}
+.nav-item .nav-icon{font-size:19px}
+.nav-item.active{color:var(--pink)}
+.nav-item.active .nav-icon{color:var(--pink)}
+
+.overlay{
+  position:fixed;inset:0;
+  z-index:100;
+  background:rgba(0,0,0,.83);
+  display:flex;align-items:center;justify-content:center;
+  padding:14px;overflow-y:auto;
+}
+.modal{
+  width:100%;max-width:460px;max-height:92vh;
+  overflow:auto;background:#241d2d;
+  border:1px solid #80618a;border-radius:9px;
+  padding:23px 19px;position:relative;
+}
+.close{
+  position:absolute;right:14px;top:10px;
+  border:0;background:none;color:var(--muted);font-size:25px;
+}
+.modal h2{
+  font-family:"Playfair Display",serif;
+  color:var(--pink);font-size:27px;
+  text-align:center;margin-bottom:7px;
+}
+.modal-sub{
+  font-size:10px;color:var(--muted);
+  text-align:center;line-height:1.8;margin-bottom:20px;
+}
+.cart-line{
+  display:flex;justify-content:space-between;
+  gap:10px;padding:13px 0;border-bottom:1px solid var(--line);
+  font-size:11px;
+}
+.cart-line small{display:block;color:var(--muted);margin-top:5px}
+.remove{background:none;border:0;color:#f0a1b7;font-size:10px;margin-top:5px}
+.total-line{
+  display:flex;justify-content:space-between;
+  font-size:11px;margin:12px 0;color:#d5c9db;
+}
+.total-line.final{
+  border-top:1px solid var(--line);
+  padding-top:15px;font-size:18px;color:var(--pink);
+}
+.field-label{font-size:9px;color:var(--pink);letter-spacing:1px}
+.field{
+  width:100%;padding:13px;margin:8px 0 15px;
+  background:#17131e;border:1px solid #59435f;
+  border-radius:5px;color:white;font-size:12px;
+}
+.coupon-row{display:flex;gap:7px;margin-top:15px}
+.coupon-row .field{flex:1;min-width:0;margin:0}
+.coupon-row button{
+  padding:0 13px;background:#3c2a43;
+  border:1px solid #8c6594;color:var(--pink);font-size:9px;
+}
+.modal-action{width:100%;margin-top:12px}
+.empty{
+  text-align:center;padding:35px 15px;
+  background:var(--surface);border-radius:8px;
+}
+.empty h2{font-family:"Playfair Display",serif;font-size:24px}
+.empty p{font-size:11px;color:var(--muted);margin:10px 0}
+.age-card{
+  width:100%;max-width:390px;background:#241d2d;
+  border:1px solid #936b90;border-radius:9px;
+  padding:28px 20px;text-align:center;
+}
+.age-brand{
+  font-family:"Playfair Display",serif;
+  color:var(--pink);font-size:31px;letter-spacing:2px;
+}
+.age-card h2{
+  font-family:"Playfair Display",serif;
+  font-size:25px;margin:20px 0 10px;
+}
+.age-card p{font-size:11px;line-height:1.8;color:var(--muted)}
+.age-actions{display:flex;gap:8px;margin-top:20px}
+.age-actions button{flex:1}
+.toast{
+  position:fixed;z-index:200;bottom:95px;left:50%;
+  transform:translateX(-50%);
+  padding:12px 17px;background:#33273b;
+  border:1px solid #936b90;border-radius:6px;
+  color:#ffd0e4;font-size:11px;width:max-content;max-width:90%;
+}
+footer{
+  padding:25px 15px;text-align:center;
+  color:#a99cac;font-size:9px;line-height:2;
+}
+@media(min-width:700px){
+  .app{box-shadow:0 0 40px #08060a}
+}
 </style>
 </head>
+
 <body>
+<div class="app">
 
 <header>
-<div>
-<div class="logo">SARA <span>PRIVÉ</span></div>
-<div class="tag">LOJA ONLINE • ACESSO 18+</div>
-</div>
-<div class="header-actions">
-<button class="small-btn" onclick="showFavorites()">♡</button>
-<button class="small-btn" onclick="openCart()">🛒 <span class="count" id="cartCount">0</span></button>
-</div>
+  <a class="brand" href="#" onclick="showPage('home');return false">
+    SARA PRIVÉ
+    <small>EXCLUSIVE CONTENT</small>
+  </a>
+  <button class="header-cart" onclick="openCart()">Sacola <b id="cartCount">0</b></button>
 </header>
 
-<main>
+<section class="page active" id="home">
+  <div class="hero">
+    <div class="label">ACESSO EXCLUSIVO • +18</div>
+    <h1>Descubra o universo <span>SARA PRIVÉ.</span></h1>
+    <p>Um espaço reservado, coleções especiais e experiências exclusivas para adultos.</p>
+    <button class="primary" onclick="showPage('collections')">EXPLORAR COLEÇÕES</button>
+  </div>
 
-<section class="hero" id="inicio">
-<div class="eyebrow">BEM-VINDA À SARA PRIVÉ</div>
-<h1>Seu espaço.<br>Sua experiência.</h1>
-<p>Conheça nossos pacotes exclusivos e escolha a opção ideal para você.</p>
-<button class="primary" onclick="go('catalogo')">EXPLORAR PRODUTOS</button>
-<p class="notice">Ambiente exclusivo para maiores de 18 anos.</p>
+  <div class="info-strip">
+    <div class="info"><strong>18+</strong><span>Maiores de idade</span></div>
+    <div class="info"><strong>VIP</strong><span>Acesso especial</span></div>
+    <div class="info"><strong>PIX</strong><span>Pagamento seguro</span></div>
+  </div>
+
+  <div class="section-title">
+    <h2>Mais procurados</h2>
+    <button onclick="showPage('collections')">Ver todos →</button>
+  </div>
+  <div class="product-list" id="homeProducts"></div>
+
+  <footer>SARA PRIVÉ • Conteúdo exclusivo para maiores de 18 anos.</footer>
 </section>
 
-<h2 class="section-title" id="catalogo">Nossos produtos</h2>
-
-<div class="toolbar">
-<input class="field" id="search" placeholder="Buscar produto..." oninput="renderProducts()">
-<select id="sort" onchange="renderProducts()">
-<option value="default">Ordenar</option>
-<option value="low">Menor preço</option>
-<option value="high">Maior preço</option>
-</select>
-</div>
-
-<div class="products" id="products"></div>
-
-<section id="favoritesSection" style="display:none">
-<h2 class="section-title">♡ Meus favoritos</h2>
-<div class="products" id="favoriteProducts"></div>
+<section class="page" id="collections">
+  <div class="label">CATÁLOGO EXCLUSIVO</div>
+  <h1 class="serif" style="font-size:34px">Nossas coleções</h1>
+  <p style="font-size:11px;color:var(--muted);line-height:1.8;margin:10px 0 23px">
+    Escolha seu pacote e conheça as opções disponíveis.
+  </p>
+  <div class="product-list" id="allProducts"></div>
 </section>
 
-<section class="vip" id="vip">
-<div class="eyebrow">ACESSO EXCLUSIVO</div>
-<h3>Grupo VIP</h3>
-<p>Assinatura mensal.</p>
-<div class="price">R$ 15,90</div>
-<div class="product-actions">
-<button class="add" onclick="addToCart(6)">+ ADICIONAR AO CARRINHO</button>
-<button class="buy" onclick="buyNow(6)">COMPRAR AGORA</button>
-</div>
+<section class="page" id="vip">
+  <div class="label">MEMBROS PRIVÉ</div>
+  <div class="vip-card">
+    <div class="label">ACESSO RESERVADO</div>
+    <h2>Clube Secreto VIP</h2>
+    <p>Conheça a opção mensal de acesso às coleções exclusivas.</p>
+    <ul class="feature-list">
+      <li>Seleção mensal de conteúdo</li>
+      <li>Acesso ao espaço reservado</li>
+      <li>Experiência exclusiva para membros</li>
+    </ul>
+    <button class="primary" onclick="buyNow(5)">ACESSAR OFERTA</button>
+  </div>
+  <div class="platform-card">
+    <h3>Telegram Privé</h3>
+    <p>Entre em contato pelo bot e conheça o acesso ao grupo.</p>
+    <a class="primary" href="https://t.me/Sarinha22_bot" target="_blank" rel="noopener">ABRIR TELEGRAM</a>
+  </div>
 </section>
 
-<h2 class="section-title">Como comprar</h2>
-<section class="info-card">
-<p>1. Escolha seus produtos.</p>
-<p>2. Adicione ao carrinho ou compre diretamente.</p>
-<p>3. Confira o valor total e copie a chave Pix.</p>
-<p>4. Envie o comprovante pelo WhatsApp.</p>
-<p>5. A liberação acontece após a confirmação manual do pagamento.</p>
+<section class="page" id="account">
+  <div class="label">ÁREA DO CLIENTE</div>
+  <h1 class="serif" style="font-size:34px">Minha conta</h1>
+  <div class="profile-card" style="margin-top:20px">
+    <h2>Bem-vindo à SARA PRIVÉ</h2>
+    <p>Encontre nossos canais de atendimento e plataformas de compra.</p>
+  </div>
+
+  <div class="section-title"><h2>Outras plataformas</h2></div>
+
+  <div class="platform-card">
+    <h3>Sunize</h3>
+    <p>Confira nossas ofertas e finalize sua compra pela página de pagamento correspondente.</p>
+    <span class="platform-link">CHECKOUTS DISPONÍVEIS NAS COLEÇÕES</span>
+  </div>
+
+  <div class="platform-card">
+    <h3>Telegram</h3>
+    <p>Conheça nosso canal de atendimento e acesso VIP.</p>
+    <a class="platform-link" href="https://t.me/Sarinha22_bot" target="_blank" rel="noopener">ABRIR BOT →</a>
+  </div>
+
+  <a class="profile-item" href="https://wa.me/5561920085464" target="_blank" rel="noopener">
+    Atendimento WhatsApp <span>→</span>
+  </a>
+  <div class="profile-item">Acesso exclusivo <span>18+</span></div>
 </section>
 
-<h2 class="section-title" id="perguntas">Perguntas frequentes</h2>
-<section class="info-card">
-<details class="faq">
-<summary>Como faço uma compra?</summary>
-<p>Escolha os produtos, finalize o pedido e siga as instruções de pagamento.</p>
-</details>
-<details class="faq">
-<summary>Posso comprar vários pacotes?</summary>
-<p>Sim. Adicione quantos pacotes desejar ao carrinho e pague o total em um único Pix.</p>
-</details>
-<details class="faq">
-<summary>Quando recebo meu pedido?</summary>
-<p>Após a confirmação manual do pagamento, o atendimento combinará a entrega pelo canal informado.</p>
-</details>
-<details class="faq">
-<summary>Como confirmar o pagamento?</summary>
-<p>Envie o comprovante pelo WhatsApp. A confirmação depende da conferência do recebimento no banco.</p>
-</details>
-</section>
-
-<h2 class="section-title" id="ajuda">Atendimento</h2>
-<section class="info-card">
-<p>Precisa de ajuda com sua compra? Entre em contato pelo WhatsApp.</p>
-<button class="secondary" onclick="support()">FALAR COM SUPORTE</button>
-</section>
-
-<h2 class="section-title" id="politicas">Privacidade, termos e reembolso</h2>
-<section class="info-card">
-
-<div class="policy-block">
-<h3>Privacidade dos dados</h3>
-<p>Para registrar e atender o pedido, solicitamos o nome informado pelo cliente e guardamos os produtos, quantidades, valor, número do pedido, status e data da compra no banco de dados da loja. Essas informações são usadas para atendimento, conferência do pagamento e entrega. Não informe senhas, dados bancários ou documentos desnecessários.</p>
-<p>O pedido é armazenado no Supabase e os dados necessários ao atendimento podem ser enviados ao WhatsApp quando você solicita o envio do pedido. Para solicitar acesso, correção ou exclusão de dados, entre em contato pelo WhatsApp de atendimento, observadas as obrigações legais de guarda.</p>
-</div>
-
-<div class="policy-block">
-<h3>Condições de compra</h3>
-<p>Confira os produtos, quantidades e valor total antes de pagar. O pedido fica pendente até a confirmação do recebimento do Pix na conta. Enviar comprovante não significa que o pagamento já foi confirmado. A liberação ocorre somente após a conferência.</p>
-<p>Todos os produtos e materiais devem ser legais, consensuais e disponibilizados com autorização dos respectivos titulares. É proibido comprar ou solicitar material envolvendo menores de 18 anos, conteúdo não consensual ou material sem autorização.</p>
-</div>
-
-<div class="policy-block">
-<h3>Entrega, cancelamento e reembolso</h3>
-<p>O prazo e a forma de entrega serão informados pelo atendimento após a confirmação do pagamento. Se houver problema com o pedido, divergência, falha na entrega ou solicitação de cancelamento, entre em contato pelo WhatsApp. Os pedidos serão analisados conforme a legislação brasileira aplicável, inclusive os direitos do consumidor; esta página não elimina direitos legais de cancelamento ou reembolso.</p>
-</div>
-
-<div class="policy-block">
-<h3>Atendimento</h3>
-<p>WhatsApp: (61) 92008-5464. Use esse canal para dúvidas, solicitações sobre seus dados, cancelamento e suporte.</p>
-</div>
-
-<p class="notice">Ao finalizar, você confirma que tem 18 anos ou mais e que leu estas condições.</p>
-</section>
-
-</main>
-
-<footer>
-SARA PRIVÉ © 2026<br>
-Loja exclusiva para maiores de 18 anos.
-</footer>
-
-<nav>
-<button onclick="go('inicio')">⌂ Início</button>
-<button onclick="go('catalogo')">▦ Produtos</button>
-<button onclick="openCart()">🛒 Carrinho</button>
-<button onclick="go('ajuda')">♡ Ajuda</button>
+<nav class="bottom-nav">
+  <button class="nav-item active" data-page="home" onclick="showPage('home')">
+    <span class="nav-icon">⌂</span>Início
+  </button>
+  <button class="nav-item" data-page="collections" onclick="showPage('collections')">
+    <span class="nav-icon">▦</span>Coleções
+  </button>
+  <button class="nav-item" data-page="vip" onclick="showPage('vip')">
+    <span class="nav-icon">♢</span>VIP
+  </button>
+  <button class="nav-item" data-page="account" onclick="showPage('account')">
+    <span class="nav-icon">◉</span>Conta
+  </button>
 </nav>
-
-<div class="overlay" id="detailOverlay" onclick="outsideClose(event,'detailOverlay')">
-<div class="modal">
-<div class="modal-head">
-<h2 id="detailName">Produto</h2>
-<button class="close" onclick="closeModal('detailOverlay')">×</button>
-</div>
-<span class="pill">PRODUTO DIGITAL</span>
-<p id="detailDescription"></p>
-<div class="detail-price" id="detailPrice"></div>
-<p class="notice">Confira a descrição e as condições antes de realizar sua compra.</p>
-<div class="product-actions">
-<button class="add" id="detailAdd">+ ADICIONAR AO CARRINHO</button>
-<button class="buy" id="detailBuy">COMPRAR AGORA</button>
-</div>
-</div>
 </div>
 
-<div class="overlay" id="cartOverlay" onclick="outsideClose(event,'cartOverlay')">
-<div class="modal">
-<div class="modal-head">
-<h2>🛒 Meu carrinho</h2>
-<button class="close" onclick="closeModal('cartOverlay')">×</button>
-</div>
-<div id="cartItems"></div>
-<div class="total">
-<span>Subtotal</span>
-<span id="subtotal">R$ 0,00</span>
-</div>
-<div class="coupon-row">
-<input class="field" id="coupon" placeholder="Cupom de desconto">
-<button onclick="applyCoupon()">APLICAR</button>
-</div>
-<p class="notice" id="couponMessage">Cupom de demonstração: BEMVINDA10 (10% de desconto).</p>
-<div class="total">
-<span>Desconto</span>
-<span id="discount">R$ 0,00</span>
-</div>
-<div class="total">
-<span>Total</span>
-<span id="cartTotal">R$ 0,00</span>
-</div>
-<button class="primary" onclick="checkout()">FINALIZAR COMPRA</button>
-</div>
+<div class="overlay" id="ageGate">
+  <div class="age-card">
+    <div class="age-brand">SARA PRIVÉ</div>
+    <div class="label" style="margin-top:12px">ACESSO RESTRITO</div>
+    <h2>Você tem 18 anos ou mais?</h2>
+    <p>Este espaço é destinado exclusivamente a adultos. Ao continuar, você confirma que possui pelo menos 18 anos.</p>
+    <div class="age-actions">
+      <button class="primary" onclick="confirmAge()">SIM, TENHO 18+</button>
+      <button class="secondary" onclick="leaveSite()">NÃO</button>
+    </div>
+  </div>
 </div>
 
-<div class="overlay" id="paymentOverlay" onclick="outsideClose(event,'paymentOverlay')">
-<div class="modal">
-<div class="modal-head">
-<h2>Finalizar pedido</h2>
-<button class="close" onclick="closeModal('paymentOverlay')">×</button>
-</div>
-<div id="paymentSummary"></div>
-<div class="total">
-<span>Total a pagar</span>
-<span id="paymentTotal"></span>
-</div>
-<p><b>Pagamento via Pix</b></p>
-<div class="pix-key">14365645650</div>
-<button class="secondary" onclick="copyPix()">COPIAR CHAVE PIX</button>
-<p class="notice">Faça o Pix pelo aplicativo do seu banco. Depois envie o comprovante. A confirmação é manual.</p>
-<label for="customerName">Seu nome</label>
-<input class="field" id="customerName" placeholder="Digite seu nome" autocomplete="name">
-
-<label class="checkline">
-<input type="checkbox" id="termsAccepted">
-<span>Confirmo que tenho 18 anos ou mais, li a
-<button type="button" class="policy-link" onclick="closeModal('paymentOverlay');go('politicas')">Política de Privacidade e os Termos de Compra</button>
-e concordo com o uso dos dados necessários para processar meu pedido.</span>
-</label>
-
-<button class="primary" id="sendOrderButton" onclick="sendOrder()">ENVIAR PEDIDO PELO WHATSAPP</button>
-</div>
+<div class="overlay hidden" id="cartModal" onclick="outsideClose(event,'cartModal')">
+  <div class="modal">
+    <button class="close" onclick="closeModal('cartModal')">×</button>
+    <h2>Sua sacola</h2>
+    <p class="modal-sub">Confira suas escolhas antes de continuar.</p>
+    <div id="cartItems"></div>
+    <div class="coupon-row">
+      <input class="field" id="couponInput" placeholder="Código de desconto">
+      <button onclick="applyCoupon()">APLICAR</button>
+    </div>
+    <div style="margin-top:17px">
+      <div class="total-line"><span>Subtotal</span><span id="subtotal">R$ 0,00</span></div>
+      <div class="total-line"><span>Desconto</span><span id="discount">R$ 0,00</span></div>
+      <div class="total-line final"><strong>Total</strong><strong id="cartTotal">R$ 0,00</strong></div>
+    </div>
+    <button class="primary modal-action" onclick="continuePurchase()">CONTINUAR PARA COMPRA</button>
+    <button class="secondary modal-action" onclick="closeModal('cartModal')">CONTINUAR ESCOLHENDO</button>
+  </div>
 </div>
 
-<div class="age" id="ageGate">
-<div class="age-box">
-<div class="eyebrow">SARA PRIVÉ</div>
-<h2>Você tem 18 anos ou mais?</h2>
-<p>Este site é destinado exclusivamente a adultos.</p>
-<button class="primary" onclick="acceptAge()">SIM, TENHO 18 ANOS OU MAIS</button>
-<button class="secondary" style="margin-top:10px" onclick="leaveSite()">NÃO</button>
-</div>
-</div>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<div id="toast" class="toast hidden"></div>
 
 <script>
-// CONEXAO COM SUPABASE
-// URL raiz do projeto, sem /rest/v1/
-
-const SUPABASE_URL="https://qjfentcagrgbsmriqrte.supabase.co";
-const SUPABASE_KEY="sb_publishable_z5H8o9ccMQ84CkNjN9M1RA_aqilLAFt";
-
-const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-
-const PIX_KEY="14365645650";
-const WHATSAPP="5561920085464";
+const links={
+  1:"https://pay.sunize.com.br/liOeENlF",
+  2:"https://pay.sunize.com.br/KVrwZxhM",
+  3:"https://pay.sunize.com.br/mkUBoOAB",
+  4:"https://pay.sunize.com.br/UrKobIOw",
+  5:"https://pay.sunize.com.br/uxWVYDJE",
+  6:"https://t.me/Sarinha22_bot"
+};
 
 const products=[
-{id:1,name:"Pacote de Fotos",desc:"Pacote digital com 70 fotos.",price:17.90,details:"Pacote com 70 fotos digitais. Consulte as condições de entrega antes da compra."},
-{id:2,name:"Pacote de Vídeos",desc:"Pacote digital com 40 vídeos.",price:27.90,details:"Pacote com 40 vídeos digitais. Consulte as condições de entrega antes da compra."},
-{id:3,name:"Combo Especial",desc:"100 fotos + 60 vídeos.",price:39.90,details:"Combo com 100 fotos e 60 vídeos digitais."},
-{id:4,name:"Coleção Premium",desc:"150 fotos + 90 vídeos.",price:49.90,details:"Coleção com 150 fotos e 90 vídeos digitais."},
-{id:5,name:"Acesso Mensal",desc:"180 fotos + 120 vídeos.",price:54.90,details:"Acesso mensal com 180 fotos e 120 vídeos digitais. Consulte as condições de validade."},
-{id:6,name:"Grupo VIP",desc:"Assinatura mensal.",price:15.90,details:"Assinatura mensal do Grupo VIP. Consulte as regras e condições de acesso."}
+  {
+    id:1,
+    name:"Coleção Olhar Fatal",
+    tag:"COLEÇÃO FOTOGRÁFICA",
+    description:"Uma seleção especial de fotografias exclusivas.",
+    quantity:"70 fotos",
+    price:17.90
+  },
+  {
+    id:2,
+    name:"Momentos Privé",
+    tag:"COLEÇÃO EM VÍDEO",
+    description:"Uma coleção especial de vídeos exclusivos.",
+    quantity:"40 vídeos",
+    price:27.90
+  },
+  {
+    id:3,
+    name:"Desejo em Dobro",
+    tag:"COMBO ESPECIAL",
+    description:"Duas coleções reunidas em uma oferta especial.",
+    quantity:"100 fotos + 60 vídeos",
+    price:39.90,
+    featured:true
+  },
+  {
+    id:4,
+    name:"Experiência Luxúria",
+    tag:"SELEÇÃO PREMIUM",
+    description:"Uma seleção ampliada para uma experiência diferenciada.",
+    quantity:"150 fotos + 90 vídeos",
+    price:49.90
+  },
+  {
+    id:5,
+    name:"Clube Secreto VIP",
+    tag:"ACESSO MENSAL",
+    description:"Uma seleção especial com acesso mensal.",
+    quantity:"180 fotos + 120 vídeos",
+    price:54.90,
+    featured:true
+  },
+  {
+    id:6,
+    name:"Acesso Exclusivo Privé",
+    tag:"GRUPO VIP",
+    description:"Acesso ao espaço reservado no Telegram.",
+    quantity:"Acesso ao grupo VIP",
+    price:15.90
+  }
 ];
 
 let cart=[];
-let favorites=[];
 let couponApplied=false;
 
-try{
-cart=JSON.parse(localStorage.getItem("saraCart"))||[];
-}catch(e){cart=[]}
-
-try{
-favorites=JSON.parse(localStorage.getItem("saraFavorites"))||[];
-}catch(e){favorites=[]}
-
-function money(v){
-return Number(v).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+function money(value){
+  return Number(value).toLocaleString("pt-BR",{
+    style:"currency",currency:"BRL"
+  });
 }
 
-function go(id){
-document.getElementById(id).scrollIntoView({behavior:"smooth"});
-}
-
-function saveCart(){
-localStorage.setItem("saraCart",JSON.stringify(cart));
-renderCart();
+function productHTML(p){
+  const isTelegram=p.id===6;
+  return `
+    <article class="product">
+      <div class="product-top">
+        <div>
+          <div class="product-tag">${p.tag}</div>
+          <h3>${p.name}</h3>
+        </div>
+        ${p.featured?'<span class="featured-label">DESTAQUE</span>':''}
+      </div>
+      <p class="product-desc">${p.description}</p>
+      <div class="product-quantity">${p.quantity}</div>
+      <div class="price">${money(p.price)} <small>${isTelegram?"acesso":"à vista"}</small></div>
+      <div class="product-buttons">
+        <button class="secondary" onclick="addToCart(${p.id})">ADICIONAR</button>
+        <button class="primary" onclick="buyNow(${p.id})">${isTelegram?"ACESSAR":"COMPRAR"}</button>
+      </div>
+    </article>
+  `;
 }
 
 function renderProducts(){
-let list=products.filter(p=>p.id!==6);
-let q=document.getElementById("search").value.toLowerCase();
-let sort=document.getElementById("sort").value;
-
-list=list.filter(p=>(p.name+" "+p.desc).toLowerCase().includes(q));
-
-if(sort==="low")list.sort((a,b)=>a.price-b.price);
-if(sort==="high")list.sort((a,b)=>b.price-a.price);
-
-document.getElementById("products").innerHTML=list.length?
-list.map(p=>`
-<article class="product">
-<div class="product-top">
-<div>
-<span class="pill">PRODUTO DIGITAL</span>
-<h3>${p.name}</h3>
-</div>
-<button class="favorite" onclick="toggleFavorite(${p.id})">${favorites.includes(p.id)?"♥":"♡"}</button>
-</div>
-<p>${p.desc}</p>
-<div class="price">${money(p.price)}</div>
-<button class="detail-btn" onclick="showDetail(${p.id})">VER DETALHES →</button>
-<div class="product-actions">
-<button class="add" onclick="addToCart(${p.id})">+ ADICIONAR AO CARRINHO</button>
-<button class="buy" onclick="buyNow(${p.id})">COMPRAR AGORA</button>
-</div>
-</article>
-`).join(""):'<div class="empty">Nenhum produto encontrado.</div>';
+  document.getElementById("allProducts").innerHTML=products.map(productHTML).join("");
+  document.getElementById("homeProducts").innerHTML=products.slice(0,3).map(productHTML).join("");
 }
 
-function toggleFavorite(id){
-favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];
-localStorage.setItem("saraFavorites",JSON.stringify(favorites));
-renderProducts();
+function showPage(page){
+  document.querySelectorAll(".page").forEach(el=>el.classList.remove("active"));
+  document.getElementById(page).classList.add("active");
+  document.querySelectorAll(".nav-item").forEach(el=>{
+    el.classList.toggle("active",el.dataset.page===page);
+  });
+  window.scrollTo({top:0,behavior:"smooth"});
 }
 
-function showFavorites(){
-let s=document.getElementById("favoritesSection");
-s.style.display="block";
-let l=products.filter(p=>favorites.includes(p.id));
-
-document.getElementById("favoriteProducts").innerHTML=l.length?
-l.map(p=>`
-<article class="product">
-<h3>${p.name}</h3>
-<p>${p.desc}</p>
-<div class="price">${money(p.price)}</div>
-<div class="product-actions">
-<button class="add" onclick="addToCart(${p.id})">ADICIONAR</button>
-<button class="buy" onclick="buyNow(${p.id})">COMPRAR</button>
-</div>
-</article>
-`).join(""):'<div class="empty">Você ainda não salvou favoritos.</div>';
-
-s.scrollIntoView({behavior:"smooth"});
+function confirmAge(){
+  localStorage.setItem("saraAge","yes");
+  closeModal("ageGate");
 }
+function leaveSite(){
+  document.body.innerHTML='<div style="background:#17131e;color:#ed91b9;min-height:100vh;display:grid;place-items:center;text-align:center;padding:25px;font-family:Arial"><div><h2>Acesso não permitido</h2><p style="margin-top:12px;color:#c0b5c8">Este espaço é exclusivo para maiores de 18 anos.</p></div></div>';
+}
+function openModal(id){document.getElementById(id).classList.remove("hidden")}
+function closeModal(id){document.getElementById(id).classList.add("hidden")}
+function outsideClose(e,id){if(e.target.id===id)closeModal(id)}
 
-function showDetail(id){
-let p=products.find(x=>x.id===id);
-
-document.getElementById("detailName").textContent=p.name;
-document.getElementById("detailDescription").textContent=p.details;
-document.getElementById("detailPrice").textContent=money(p.price);
-
-document.getElementById("detailAdd").onclick=()=>{
-addToCart(id);
-closeModal("detailOverlay");
-};
-
-document.getElementById("detailBuy").onclick=()=>{
-closeModal("detailOverlay");
-buyNow(id);
-};
-
-document.getElementById("detailOverlay").classList.add("show");
+function toast(message){
+  const el=document.getElementById("toast");
+  el.textContent=message;
+  el.classList.remove("hidden");
+  clearTimeout(window.toastTimer);
+  window.toastTimer=setTimeout(()=>el.classList.add("hidden"),2600);
 }
 
 function addToCart(id){
-let p=products.find(x=>x.id===id);
-let item=cart.find(x=>x.id===id);
-
-if(item)item.qty++;
-else cart.push({id:p.id,name:p.name,price:p.price,qty:1});
-
-saveCart();
-alert(p.name+" adicionado ao carrinho!");
+  if(id===6){
+    window.open(links[6],"_blank","noopener");
+    return;
+  }
+  const p=products.find(x=>x.id===id);
+  if(!p)return;
+  const item=cart.find(x=>x.id===id);
+  if(item)item.quantity++;
+  else cart.push({...p,quantity:1});
+  updateCart();
+  toast("Adicionado à sua sacola.");
 }
 
 function buyNow(id){
-let p=products.find(x=>x.id===id);
-cart=[{id:p.id,name:p.name,price:p.price,qty:1}];
-couponApplied=false;
-saveCart();
-showPayment();
-}
-
-function renderCart(){
-document.getElementById("cartCount").textContent=cart.reduce((s,i)=>s+i.qty,0);
-
-document.getElementById("cartItems").innerHTML=cart.length?
-cart.map(i=>`
-<div class="cart-item">
-<div>
-<b>${i.name}</b>
-<p>${money(i.price)} × ${i.qty}</p>
-<button class="remove" onclick="removeItem(${i.id})">REMOVER</button>
-</div>
-<b>${money(i.price*i.qty)}</b>
-</div>
-`).join(""):'<div class="empty">Seu carrinho está vazio.</div>';
-
-updateTotals();
+  if(id===6){
+    window.open(links[6],"_blank","noopener");
+    return;
+  }
+  window.open(links[id],"_blank","noopener");
 }
 
 function removeItem(id){
-cart=cart.filter(i=>i.id!==id);
-saveCart();
+  cart=cart.filter(x=>x.id!==id);
+  updateCart();
 }
 
-function subtotal(){
-return cart.reduce((s,i)=>s+i.price*i.qty,0);
+function subtotalValue(){
+  return cart.reduce((s,x)=>s+x.price*x.quantity,0);
 }
-
 function discountValue(){
-return couponApplied?subtotal()*.10:0;
+  return couponApplied?subtotalValue()*.10:0;
+}
+function totalValue(){
+  return Math.max(0,subtotalValue()-discountValue());
 }
 
-function total(){
-return Math.max(0,subtotal()-discountValue());
-}
+function updateCart(){
+  document.getElementById("cartCount").textContent=
+    cart.reduce((s,x)=>s+x.quantity,0);
 
-function updateTotals(){
-document.getElementById("subtotal").textContent=money(subtotal());
-document.getElementById("discount").textContent=money(discountValue());
-document.getElementById("cartTotal").textContent=money(total());
-}
-
-function applyCoupon(){
-let c=document.getElementById("coupon").value.trim().toUpperCase();
-let m=document.getElementById("couponMessage");
-
-if(c==="BEMVINDA10"){
-couponApplied=true;
-m.textContent="Cupom aplicado: 10% de desconto.";
-m.className="discount";
-}else{
-couponApplied=false;
-m.textContent="Cupom inválido.";
-m.className="notice";
-}
-
-updateTotals();
+  const box=document.getElementById("cartItems");
+  if(!cart.length){
+    box.innerHTML='<div class="empty"><h2>Sua sacola está vazia</h2><p>Explore nossas coleções e escolha seu acesso.</p></div>';
+  }else{
+    box.innerHTML=cart.map(x=>`
+      <div class="cart-line">
+        <div><strong>${x.name}</strong><small>${x.quantity} × ${money(x.price)}</small></div>
+        <div style="text-align:right">
+          <strong>${money(x.price*x.quantity)}</strong><br>
+          <button class="remove" onclick="removeItem(${x.id})">REMOVER</button>
+        </div>
+      </div>
+    `).join("");
+  }
+  document.getElementById("subtotal").textContent=money(subtotalValue());
+  document.getElementById("discount").textContent=money(discountValue());
+  document.getElementById("cartTotal").textContent=money(totalValue());
 }
 
 function openCart(){
-renderCart();
-document.getElementById("cartOverlay").classList.add("show");
+  updateCart();
+  openModal("cartModal");
 }
 
-function checkout(){
-if(!cart.length){
-alert("Seu carrinho está vazio!");
-return;
-}
-closeModal("cartOverlay");
-showPayment();
-}
-
-function showPayment(){
-if(!cart.length)return;
-
-document.getElementById("paymentSummary").innerHTML=
-cart.map(i=>`<p>${i.name} × ${i.qty} — <b>${money(i.price*i.qty)}</b></p>`).join("")+
-(couponApplied?`<p class="discount">Desconto aplicado: ${money(discountValue())}</p>`:"");
-
-document.getElementById("paymentTotal").textContent=money(total());
-document.getElementById("paymentOverlay").classList.add("show");
+function applyCoupon(){
+  const code=document.getElementById("couponInput").value.trim().toUpperCase();
+  if(code==="BEMVINDA10" && cart.length){
+    couponApplied=true;
+    toast("Cupom de 10% aplicado!");
+  }else{
+    couponApplied=false;
+    toast(cart.length?"Cupom não reconhecido.":"Adicione um produto primeiro.");
+  }
+  updateCart();
 }
 
-function closeModal(id){
-document.getElementById(id).classList.remove("show");
-}
-
-function outsideClose(e,id){
-if(e.target.id===id)closeModal(id);
-}
-
-async function copyPix(){
-try{
-await navigator.clipboard.writeText(PIX_KEY);
-alert("Chave Pix copiada!");
-}catch(e){
-let t=document.createElement("textarea");
-t.value=PIX_KEY;
-document.body.appendChild(t);
-t.select();
-document.execCommand("copy");
-t.remove();
-alert("Chave Pix copiada!");
-}
-}
-
-async function sendOrder(){
-
-if(!cart.length)return;
-
-let name=document.getElementById("customerName").value.trim();
-
-if(!name){
-alert("Digite seu nome.");
-return;
-}
-
-if(!document.getElementById("termsAccepted").checked){
-alert("Confirme que tem 18 anos ou mais e que leu os termos para continuar.");
-return;
-}
-
-let b=document.getElementById("sendOrderButton");
-b.disabled=true;
-b.textContent="REGISTRANDO PEDIDO...";
-
-let code="SP-"+Date.now().toString().slice(-8);
-
-let items=cart.map(i=>({
-id:i.id,
-name:i.name,
-price:i.price,
-quantity:i.qty
-}));
-
-let amount=Number(total().toFixed(2));
-
-try{
-
-let {error}=await supabaseClient
-.from("orders")
-.insert([{
-order_code:code,
-customer_name:name,
-items:items,
-total:amount,
-status:"PENDENTE"
-}]);
-
-if(error)throw error;
-
-let lines=cart.map(i=>
-`${i.name} x${i.qty} - ${money(i.price*i.qty)}`
-).join("\n");
-
-let msg=`Olá! Fiz um pedido na SARA PRIVÉ.
-Número do pedido: ${code}
-Nome: ${name}
-
-${lines}
-
-Valor total: ${money(amount)}
-Chave Pix: ${PIX_KEY}
-Status: PENDENTE - aguardando conferência manual do Pix.
-Cupom aplicado: ${couponApplied?"BEMVINDA10":"Não"}`;
-
-cart=[];
-couponApplied=false;
-saveCart();
-closeModal("paymentOverlay");
-
-window.location.href=
-"https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(msg);
-
-}catch(err){
-
-console.error(err);
-
-alert("Não foi possível registrar o pedido. Confirme se criou a tabela orders e a política no Supabase. Erro: "+(err.message||"desconhecido"));
-
-}finally{
-
-b.disabled=false;
-b.textContent="ENVIAR PEDIDO PELO WHATSAPP";
-
-}
-}
-
-function support(){
-window.open("https://wa.me/"+WHATSAPP,"_blank");
-}
-
-function acceptAge(){
-localStorage.setItem("saraAge","yes");
-document.getElementById("ageGate").style.display="none";
-}
-
-function leaveSite(){
-document.body.innerHTML="<main><h2>Acesso não permitido.</h2></main>";
-}
-
-if(localStorage.getItem("saraAge")==="yes"){
-document.getElementById("ageGate").style.display="none";
+function continuePurchase(){
+  if(!cart.length){
+    toast("Sua sacola está vazia.");
+    return;
+  }
+  if(cart.length>1 || cart[0].quantity>1){
+    toast("Para comprar mais de um pacote, selecione cada oferta individualmente.");
+    return;
+  }
+  const id=cart[0].id;
+  closeModal("cartModal");
+  window.location.href=links[id];
 }
 
 renderProducts();
-renderCart();
+updateCart();
 
+if(localStorage.getItem("saraAge")==="yes"){
+  closeModal("ageGate");
+}
 </script>
 </body>
 </html>
